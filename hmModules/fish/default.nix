@@ -59,6 +59,7 @@
       "linkd" = "~/.config/scripts/setup_dev.sh";
       "encr" = "~/.config/scripts/encrypt.sh e";
       "decr" = "~/.config/scripts/encrypt.sh d";
+      "newb" = "~/.config/scripts/fresh_branch.sh";
 
       # NixOS
       "reb" = "sudo nixos-rebuild switch --flake ~/nixos-config";

@@ -36,6 +36,11 @@
     executable = true;
   };
 
+  home.file.".config/scripts/fresh_branch.sh" = {
+    source = ./fresh_branch.sh;
+    executable = true;
+  };
+
   home.file.".config/scripts/wall.sh" = {
     text = ''
       #!/usr/bin/env bash
