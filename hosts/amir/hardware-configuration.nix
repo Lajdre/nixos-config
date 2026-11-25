@@ -25,6 +25,14 @@
   boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
 
+  # MT7922 WiFi (mt7921e): card associates, then stalls. Disable PCIe ASPM
+  # for it and disable WiFi powersave in NetworkManager.
+  boot.extraModprobeConfig = ''
+    options mt7921e disable_aspm=1
+  '';
+  networking.networkmanager.wifi.powersave = false;
+  networking.networkmanager.wifi.scanRandMacAddress = false;
+
   fileSystems."/" = {
     device = "/dev/disk/by-label/NIXOS_ROOT";
     fsType = "ext4";
