@@ -18,7 +18,7 @@ return {
         end
 
         map('gd', require('telescope.builtin').lsp_definitions, '[G]oto [D]efinition')
-        map('gr', require('telescope.builtin').lsp_references, '[G]oto [R]eferences')
+        map('gR', require('telescope.builtin').lsp_references, '[G]oto [R]eferences')
         map('gI', require('telescope.builtin').lsp_implementations, '[G]oto [I]mplementation')
         map('<leader>D', require('telescope.builtin').lsp_type_definitions, 'Type [D]efinition')
         map('<leader>ds', require('telescope.builtin').lsp_document_symbols, '[D]ocument [S]ymbols')
@@ -82,7 +82,7 @@ return {
       },
     })
 
-    local servers = { 'lua_ls', 'basedpyright', 'clangd', 'ts_ls', 'nixd', 'rust_analyzer' }
+    local servers = { 'lua_ls', 'basedpyright', 'clangd', 'ts_ls', 'nixd', 'rust_analyzer', 'tinymist' }
     for _, server_name in ipairs(servers) do
       vim.lsp.enable(server_name)
     end
