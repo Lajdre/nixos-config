@@ -7,7 +7,41 @@ return {
         ['<C-h>'] = false,
         ['<C-l>'] = false,
         ['<C-p>'] = false,
+        ['_'] = false,
         ['<Leader>p'] = 'actions.preview',
+        ['g_'] = { 'actions.open_cwd', mode = 'n' },
+        ['gy'] = {
+          desc = 'Copy entry absolute path to clipboard',
+          mode = 'n',
+          callback = function()
+            local oil = require('oil')
+            local dir = oil.get_current_dir(0)
+            local entry = oil.get_cursor_entry()
+            if dir and entry then
+              vim.fn.setreg('+', dir .. entry.name)
+            end
+          end,
+        },
+        ['Gy'] = {
+          desc = 'Copy entry name to clipboard',
+          mode = 'n',
+          callback = function()
+            local entry = require('oil').get_cursor_entry()
+            if entry then
+              vim.fn.setreg('+', entry.name)
+            end
+          end,
+        },
+        ['gY'] = {
+          desc = 'Copy current directory to clipboard',
+          mode = 'n',
+          callback = function()
+            local dir = require('oil').get_current_dir(0)
+            if dir then
+              vim.fn.setreg('+', dir)
+            end
+          end,
+        },
         ['gd'] = {
           desc = 'Toggle file detail view',
           callback = function()
