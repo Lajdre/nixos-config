@@ -17,7 +17,7 @@ let
     };
 
     amir = {
-      mainMonitorName = "eDP-1";
+      mainMonitorName = "desc:China Star Optoelectronics Technology Co. Ltd MNG007DA5-5";
       mode = "2560x1600@180";
       scale = "1.25";
       hasBuiltinDisplay = true;

@@ -11,12 +11,20 @@ hl.monitor({ output = '', mode = 'highresxhighrr', position = 'auto', scale = 1 
 -- Disable builtin display whenever an external monitor is present, re-enable when it's gone.
 if machine.hasBuiltinDisplay then
   local builtinDisabled = false
+  local builtinDesc = machine.output:match('^desc:(.+)$')
+
+  local function isBuiltinMonitor(m)
+    if builtinDesc then
+      return m.description == builtinDesc
+    end
+    return m.name == machine.output
+  end
 
   local function refresh()
     local externalConnected = false
     for _, m in ipairs(hl.get_monitors()) do
       -- FALLBACK is the virtual output Hyprland spawns when no real monitor is active
-      if m.name ~= machine.output and m.name ~= 'FALLBACK' then
+      if not isBuiltinMonitor(m) and m.name ~= 'FALLBACK' then
         externalConnected = true
       end
     end
