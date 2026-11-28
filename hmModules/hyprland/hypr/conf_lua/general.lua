@@ -76,4 +76,10 @@ hl.config({
   cursor = {
     hide_on_key_press = true,
   },
+
+  -- Don't auto-switch the monitor into HDR/wide-gamut when a fullscreen app
+  -- requests it
+  render = {
+    cm_auto_hdr = 0,
+  },
 })
