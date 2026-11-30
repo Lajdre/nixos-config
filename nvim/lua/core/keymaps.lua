@@ -112,10 +112,22 @@ m('n', 'P', '<cmd>pu!<CR>')
 -- m('n', 'T', 'viw"_dP')
 -- m('n', '<A-t>', 'yiW')
 -- m('n', '<A-T>', 'viW"_dP')
-m('n', 'r', "m'yiw`'")
-m('n', 'R', 'viw"_dP')
-m('n', '<A-r>', "m'yiW`'")
-m('n', '<A-R>', 'viW"_dP')
+
+local function cmd_keep_pos(cmd)
+  return function()
+    local pos = vim.api.nvim_win_get_cursor(0)
+    vim.cmd('normal! ' .. cmd)
+    local line = vim.api.nvim_get_current_line()
+    pos[2] = math.min(pos[2], math.max(#line - 1, 0))
+    vim.api.nvim_win_set_cursor(0, pos)
+  end
+end
+
+m('n', 'r', cmd_keep_pos('yiw'))
+m('n', 'R', cmd_keep_pos('viw"_dP'))
+m('n', '<A-r>', cmd_keep_pos('yiW'))
+m('n', '<A-R>', cmd_keep_pos('viW"_dP'))
+
 m('n', 't', 'r')
 m('n', 'T', 'R')
 
