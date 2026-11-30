@@ -10,7 +10,7 @@
 let
   machines = {
     master = {
-      mainMonitorName = "DP-4";
+      mainMonitorName = "desc:iiyama Corporation PL2770QS 1217534911269";
       mode = "2560x1440@165.15";
       scale = "1";
       hasBuiltinDisplay = false;
