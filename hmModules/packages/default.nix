@@ -34,7 +34,6 @@
     stylua
     uv
     nixfmt
-    devenv
     podman-compose
     python3
     just
