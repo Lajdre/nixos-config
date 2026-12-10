@@ -63,6 +63,7 @@
 
       # NixOS
       "reb" = "sudo nixos-rebuild switch --flake ~/nixos-config";
+      "rebb" = "sudo nixos-rebuild boot --flake ~/nixos-config";
       "nd" = "nix develop";
       "jp" = "nix develop ~/.jupyter_flake";
 
